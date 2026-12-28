@@ -142,20 +142,14 @@ Dans le cas ici-présent, la méthode du point milieu implique que $s=1$, le pol
 On a pour erreur (voir p.8): 
 $|err|=h² \cdot (b-a) \cdot \frac{1}{24} \cdot max_{x \in [a;b]}|f''(x)|=\frac{(b-a)³}{N²} \cdot \frac{1}{24} \cdot max_{x \in [a;b]}|f''(x)|$
 
+On obtient le pas d'énergie pour un critère de précision $\epsilon$ par les calculs suivants:
+On a $f(E)=\rho(E) \times f_{MB}$, alors $f''(E)=C \times [-\frac{1}{4}E^{-\frac{3}{2}}-\beta E^{-\frac{1}{2}}+\beta² E^{\frac{1}{2}}] e^{-\beta E}$
+
+Pour chercher la maximum de $f''$, on dérive une troisième fois, en cherchant à annuler $f'''$ on obtient un polynôme de degré 3 dont la racine qui nous intéresse est $E_0\approx \frac{1.97569}{\beta}$
+Enfin $h=\frac{b-a}{N}\ avec\ N=\frac{b-a}{\Delta E}$ alors $h=\Delta E$.
+
+Finalement, on a: $\Delta E=\sqrt{\frac{24\times|err|e^{\beta x_0}}{(b-a)\times C \times |A(x_0)|}}$
 
 Plein de choses à ajouter notamment sur les corrections, il faut savoir qu'un bruit de comptage suit une loi de Poisson ici en $\sqrt{N_i}$
 
 ----
-A mettre en forme:\
-Regardez votre condition de remise à zéro dans la boucle while :
-l++;
-if((l + 0.5) * Delta_E > E_max) l = 0;
-Utilisez le code avec précaution.
-Prenons un exemple concret où E_max / Delta_E = 15.6 :
-1. Avec n_tranche = (int)ceil(15.6) = 16, votre tableau a des indices de 0 à 15.
-2. Quand l vaut 15 : (15 + 0.5) * Delta_E = 15.5 * Delta_E.
-3. Comme 15.5 < 15.6, la condition (l + 0.5) * Delta_E > E_max est fausse !
-4. Au tour suivant, l passe à 16 — ce qui est déjà l'indice n_tranche (donc votre + 1 dans calloc(n_tranche + 1, ...) vous sauve de justesse).
-En revanche, si vous écrivez :
-c
-n_tranche = (int)ceil(E_max / Delta_E) + 1;
