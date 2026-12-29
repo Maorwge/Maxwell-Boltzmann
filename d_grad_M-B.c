@@ -44,6 +44,9 @@ void r_data(long long int **xval, double **yval, long long int *len, double *Ema
 }
 
 int main(void){
+    /*
+    Plutôt que d'implémenter en dur, il faut adimensionner toutes les grandeurs
+    */
     double total=0.0;
     clock_t start =clock(); //On lance le décompte du temps CPU
     FILE *f=fopen("loss_t.txt", "w");
